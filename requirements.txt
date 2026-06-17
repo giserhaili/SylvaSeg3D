@@ -1,0 +1,40 @@
+# SylvaSeg3D Python dependencies.
+#
+# NOTE: This project is built on the OpenMMLab stack plus several sparse-conv /
+# point-cloud extensions whose versions must be mutually compatible AND match
+# your CUDA / PyTorch build. Pin the exact versions used in your training
+# environment (or use the provided Docker image). The list below records the
+# required packages; fill in versions to match your setup.
+#
+# Install PyTorch (with the correct CUDA build) first, then the OpenMMLab
+# packages via `mim`, then the remaining wheels. See docs/installation.md.
+
+# --- Deep learning core (install matching CUDA build first) ---
+torch
+# torchvision
+
+# --- OpenMMLab (install with: mim install mmengine "mmcv>=2.0" mmdet "mmdet3d") ---
+mmengine
+mmcv
+mmdet
+mmdet3d
+
+# --- Sparse convolution / point-cloud ops (must match torch + CUDA) ---
+spconv            # e.g. spconv-cu120
+# MinkowskiEngine — install from source: https://github.com/NVIDIA/MinkowskiEngine
+torch-scatter
+torch-cluster
+torch-points-kernels
+
+# --- Geometry / IO / science ---
+numpy
+scipy
+scikit-learn
+numba
+open3d
+plyfile
+
+# --- Utilities ---
+tqdm
+terminaltables
+wandb

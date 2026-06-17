@@ -1,0 +1,42 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environments
+.env
+.venv/
+env/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Experiment outputs / logs
+work_dirs/
+wandb/
+*.log
+events.out.tfevents.*
+
+# Model weights
+*.pth
+*.ckpt
+
+# Data (released separately on Zenodo)
+code/data/PanTree/
+code/data/PanTree_map/
+*.ply
+*.las
+*.laz
+*.pkl
+*.npy

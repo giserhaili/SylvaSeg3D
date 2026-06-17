@@ -1,0 +1,12 @@
+SylvaSeg3D
+Copyright 2026 The SylvaSeg3D Authors
+
+This product includes software developed as a derivative of:
+
+  * ForestFormer3D (https://github.com/SmartForest-no/ForestFormer3D), the direct
+    upstream this work is based on.
+  * OneFormer3D (https://github.com/oneformer3d/oneformer3d).
+  * MMDetection3D (https://github.com/open-mmlab/mmdetection3d).
+
+Portions of the code under code/oneformer3d/ and code/tools/ are adapted from the
+projects above. Refer to each upstream project for its full license terms.
