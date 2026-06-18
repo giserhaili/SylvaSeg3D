@@ -3,8 +3,8 @@
 The point-cloud datasets and large-scale inference results used by this project
 are **not stored in this repository**. They are released separately on Zenodo:
 
-- Annotated tree point clouds (Hainan): **DOI: TODO**
-- Large-map application results: **DOI: TODO**
+- Annotated tree point clouds (Hainan): **DOI: [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)**
+- Large-map application results: **DOI: [10.5281/zenodo.20730222](https://doi.org/10.5281/zenodo.20730222)**
 
 ## Expected layout
 

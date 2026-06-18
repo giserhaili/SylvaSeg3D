@@ -90,6 +90,11 @@ Hainan Bawangling) and the landscape-scale inference results are released on
 Zenodo (see [data/README.md](data/README.md)). Download and place them under
 `code/data/`.
 
+Published datasets:
+
+- Annotated tree point clouds (PanTree, Hainan Bawangling): [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)
+- Landscape-scale individual-tree segmentation results: [10.5281/zenodo.20730222](https://doi.org/10.5281/zenodo.20730222)
+
 ## Usage
 
 All commands are run from inside `code/` so that the custom `oneformer3d`
