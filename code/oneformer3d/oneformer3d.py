@@ -12,6 +12,7 @@ from .qps_modules import QueryPointSelector, build_centroid_offset_targets
 from .qps_diagnostics import (
     build_region_qps_diagnostics, build_scene_small_tree_profile,
     maybe_build_qps_diagnostic_recorder)
+from .env_utils import env_flag, env_float, env_int, env_str
 import open3d as o3d
 import os
 import csv
@@ -330,8 +331,7 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
                 np.int64, copy=False).tolist())
         center_x = self._region_center_value(region, 0)
         center_y = self._region_center_value(region, 1)
-        coord_scope = os.environ.get(
-            'FF3D_QUERY_COORD_SCOPE', 'external').lower()
+        coord_scope = env_str('FF3D_QUERY_COORD_SCOPE', 'external').lower()
 
         records = []
         for query_rank, voxel_idx in enumerate(selected_np.tolist()):
@@ -361,12 +361,12 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
 
     @staticmethod
     def _resolve_query_coord_dir(output_path):
-        query_coord_dir = os.environ.get('FF3D_QUERY_COORD_DIR', '')
+        query_coord_dir = env_str('FF3D_QUERY_COORD_DIR', '')
         if query_coord_dir:
             if os.path.isabs(query_coord_dir):
                 return query_coord_dir
             return os.path.join(output_path, query_coord_dir)
-        qps_diag_dir = os.environ.get('FF3D_QPS_DIAG_DIR', '')
+        qps_diag_dir = env_str('FF3D_QPS_DIAG_DIR', '')
         if qps_diag_dir:
             return os.path.join(qps_diag_dir, 'query_coords')
         return os.path.join(output_path, 'qps_diag', 'query_coords')
@@ -819,15 +819,14 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
             original_points = batch_inputs_dict['points'][0]
             scene_small_tree_profile = None
             if has_eval_ann and (
-                    os.environ.get('FF3D_QPS_DIAG', '0') == '1' or
-                    os.environ.get('FF3D_QPS_DIAG_DIR')):
+                    env_flag('FF3D_QPS_DIAG', False) or
+                    env_str('FF3D_QPS_DIAG_DIR')):
                 scene_small_tree_profile = build_scene_small_tree_profile(
                     original_points[:, :3],
                     pts_semantic_gt_arr,
                     pts_instance_gt_arr,
-                    small_tree_ratio=float(
-                        os.environ.get('FF3D_QPS_DIAG_SMALL_TREE_RATIO',
-                                       1.0 / 3.0)))
+                    small_tree_ratio=env_float(
+                        'FF3D_QPS_DIAG_SMALL_TREE_RATIO', 1.0 / 3.0))
             regions = self.generate_cylindrical_regions(original_points, self.radius, step_size)
             num_cls = self.test_cfg.num_sem_cls        
             votes_counter = np.zeros(                    # (N_total, num_cls)
@@ -841,22 +840,20 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
 
             best_masks = []
 
-            output_path = self.output_path or os.environ.get(
+            output_path = self.output_path or env_str(
                 "FF3D_OUTPUT_PATH",
-                os.environ.get(
-                    "SYLVASEG3D_OUTPUT_DIR", "work_dirs/predictions"),
+                env_str("SYLVASEG3D_OUTPUT_DIR", "work_dirs/predictions"),
             )
             os.makedirs(output_path, exist_ok=True)
-            save_query_coords = os.environ.get(
-                "FF3D_SAVE_QUERY_COORDS", "1") != "0"
+            save_query_coords = env_flag("FF3D_SAVE_QUERY_COORDS", True)
             query_coord_records = []
-            score_th1 = float(os.environ.get("FF3D_SCORE_TH1", self.score_th))
-            score_th2 = float(os.environ.get("FF3D_SCORE_TH2", 0.3))
-            disable_edge_filter = os.environ.get("FF3D_DISABLE_EDGE_FILTER", "0") == "1"
-            edge_margin = float(os.environ.get("FF3D_EDGE_MARGIN", 0.5))
-            disable_small_instance_filter = os.environ.get("FF3D_DISABLE_SMALL_INSTANCE_FILTER", "0") == "1"
-            min_inst_points = int(os.environ.get("FF3D_MIN_INST_POINTS", 10))
-            tree_prob_thr = float(os.environ.get("FF3D_TREE_PROB_THR", 0.3))
+            score_th1 = env_float("FF3D_SCORE_TH1", self.score_th)
+            score_th2 = env_float("FF3D_SCORE_TH2", 0.3)
+            disable_edge_filter = env_flag("FF3D_DISABLE_EDGE_FILTER", False)
+            edge_margin = env_float("FF3D_EDGE_MARGIN", 0.5)
+            disable_small_instance_filter = env_flag("FF3D_DISABLE_SMALL_INSTANCE_FILTER", False)
+            min_inst_points = env_int("FF3D_MIN_INST_POINTS", 10)
+            tree_prob_thr = env_float("FF3D_TREE_PROB_THR", 0.3)
             diag_recorder = maybe_build_qps_diagnostic_recorder(
                 scene_name=current_filename,
                 lidar_path=lidar_path,
@@ -1601,7 +1598,7 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
             scores)
 
         queries_select = queries_select[keep_inds]
-        sp_score_thr = float(os.environ.get("FF3D_SP_SCORE_THR", self.test_cfg.sp_score_thr))
+        sp_score_thr = env_float("FF3D_SP_SCORE_THR", self.test_cfg.sp_score_thr)
         mask_pred = mask_pred_sigmoid > sp_score_thr
         mask_pred = mask_pred[:, superpoints]
 
@@ -1627,8 +1624,8 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
         scores[mask_scores > (num_points_in_mask / 2)] = 0
 
         # Filter instances based on z values
-        disable_suspend_filter = os.environ.get("FF3D_DISABLE_SUSPEND_FILTER", "0") == "1"
-        suspend_z_margin = float(os.environ.get("FF3D_SUSPEND_Z_MARGIN", 5.0))
+        disable_suspend_filter = env_flag("FF3D_DISABLE_SUSPEND_FILTER", False)
+        suspend_z_margin = env_float("FF3D_SUSPEND_Z_MARGIN", 5.0)
         if not disable_suspend_filter:
             for i in range(mask_pred.size(0)):
                 mask = mask_pred[i]
@@ -1648,7 +1645,7 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
 
         # npoint_thr
         mask_pointnum = mask_pred.sum(1)
-        npoint_thr = int(os.environ.get("FF3D_NPOINT_THR", self.test_cfg.npoint_thr))
+        npoint_thr = env_int("FF3D_NPOINT_THR", self.test_cfg.npoint_thr)
         npoint_mask = mask_pointnum > npoint_thr
         scores = scores[npoint_mask]
         labels = labels[npoint_mask]

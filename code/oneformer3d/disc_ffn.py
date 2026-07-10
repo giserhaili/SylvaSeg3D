@@ -1,10 +1,10 @@
-import os
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 from mmengine.model import BaseModule
+
+from .env_utils import env_flag
 
 
 def _get_num_inst_queries(num_queries, num_semantic_queries):
@@ -31,11 +31,11 @@ def _safe_rms_normalize(x, eps=1e-6):
 
 
 def _diag_is_enabled():
-    return os.environ.get('FF3D_DA_FFN_DIAG', '0') == '1'
+    return env_flag('FF3D_DA_FFN_DIAG', False)
 
 
 def _diag_save_vectors():
-    return os.environ.get('FF3D_DA_FFN_DIAG_SAVE_VECTORS', '0') == '1'
+    return env_flag('FF3D_DA_FFN_DIAG_SAVE_VECTORS', False)
 
 
 def _scalar(x):
