@@ -16,6 +16,11 @@ dist/
 env/
 venv/
 
+# Tests / coverage
+.coverage
+.pytest_cache/
+htmlcov/
+
 # Editors / OS
 .vscode/
 .idea/
