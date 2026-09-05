@@ -8,12 +8,12 @@ separately on Zenodo:
 - Hainan Bawangling component of PanTree: **DOI: [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)**
 - Landscape-scale individual-tree segmentation results: **DOI: [10.5281/zenodo.20730222](https://doi.org/10.5281/zenodo.20730222)**
 
-The Hainan component contains six 100 m $\times$ 100 m ULS plots acquired in
+The Hainan component contains six 100 m × 100 m ULS plots acquired in
 tropical montane forest. The plots contain 5,281,405 points and point-level
 reference labels for 1,025 individual trees. Their mean stem density is
-170.8 stems/ha, and their mean point density is 88.0 pts/m$^2$.
+170.8 stems/ha, and their mean point density is 88.0 pts/m².
 
-| Plot | Points | Reference trees | Stem density (stems/ha) | Point density (pts/m$^2$) |
+| Plot | Points | Reference trees | Stem density (stems/ha) | Point density (pts/m²) |
 |---|---:|---:|---:|---:|
 | Region 1 | 799,994 | 179 | 179.0 | 80.0 |
 | Region 2 | 1,061,810 | 221 | 221.0 | 106.2 |

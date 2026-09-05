@@ -95,10 +95,10 @@ Published datasets:
 - Hainan Bawangling component of PanTree: [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)
 - Landscape-scale individual-tree segmentation results: [10.5281/zenodo.20730222](https://doi.org/10.5281/zenodo.20730222)
 
-The Hainan component comprises six 100 m $\times$ 100 m plots with 5,281,405
+The Hainan component comprises six 100 m × 100 m plots with 5,281,405
 points and reference labels for 1,025 individual trees. Across the six plots,
 the mean stem density is 170.8 stems/ha and the mean point density is
-88.0 pts/m$^2$.
+88.0 pts/m².
 
 ## Usage
 
