@@ -1,14 +1,13 @@
 # SylvaSeg3D
 
-**An individual tree segmentation framework for airborne LiDAR point clouds in complex forests.**
+**A 3D deep learning framework for individual tree segmentation across complex forest scenes.**
 
-SylvaSeg3D is a Transformer framework that segments individual trees through
-instance queries. It guides the queries to cover real tree instances, aggregates
-point features from relative crown geometry, and amplifies feature differences
-between neighbouring trees, thereby recovering understory trees and separating
-their crowns in structurally complex forests. The framework is built on top of
-[ForestFormer3D](https://github.com/SmartForest-no/ForestFormer3D), which in turn
-builds on [OneFormer3D](https://github.com/oneformer3d/oneformer3d).
+SylvaSeg3D is a transferable 3D deep learning framework for individual tree
+segmentation. It guides instance queries to cover individual trees, aggregates
+point features according to relative crown geometry, and strengthens the
+separation of neighbouring instances. These designs support segmentation across
+forest scenes with multi-layered structure, high canopy closure and varied crown
+morphology.
 
 ## Architecture
 
@@ -84,16 +83,22 @@ then `pip install -r requirements.txt`.
 
 ## Data
 
-The training/evaluation dataset (**PanTree**, integrating public airborne LiDAR
-datasets with point-level annotations and new UAV laser scanning plots from
-Hainan Bawangling) and the landscape-scale inference results are released on
-Zenodo (see [data/README.md](data/README.md)). Download and place them under
-`code/data/`.
+**PanTree** integrates public aerial LiDAR datasets with point-level instance
+annotations and six newly collected UAV laser scanning (ULS) plots from Hainan
+Bawangling. The new Hainan component and the landscape-scale inference results
+are released on Zenodo (see [data/README.md](data/README.md)). The public
+components of PanTree remain available from their original sources and are not
+redistributed in the Hainan record.
 
 Published datasets:
 
-- Annotated tree point clouds (PanTree, Hainan Bawangling): [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)
+- Hainan Bawangling component of PanTree: [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)
 - Landscape-scale individual-tree segmentation results: [10.5281/zenodo.20730222](https://doi.org/10.5281/zenodo.20730222)
+
+The Hainan component comprises six 100 m $\times$ 100 m plots with 5,281,405
+points and reference labels for 1,025 individual trees. Across the six plots,
+the mean stem density is 170.8 stems/ha and the mean point density is
+88.0 pts/m$^2$.
 
 ## Usage
 
@@ -132,8 +137,8 @@ Bawangling, it mapped 29,913 trees. See the paper for full tables.
 If you use this code or data, please cite the paper (see `CITATION.cff`):
 
 > Haili Wu, Xiang Zhou, Tingting Lv, Qingwang Liu, Zui Tao, Hongming Zhang,
-> Houyu Liang. *SylvaSeg3D: An individual tree segmentation framework for
-> airborne LiDAR point clouds in complex forests.*
+> Houyu Liang. *SylvaSeg3D: A 3D deep learning framework for individual tree
+> segmentation across complex forest scenes.*
 
 ## License
 

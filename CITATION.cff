@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "SylvaSeg3D: An individual tree segmentation framework for airborne LiDAR point clouds in complex forests"
+title: "SylvaSeg3D: A 3D deep learning framework for individual tree segmentation across complex forest scenes"
 authors:
   - family-names: "Wu"
     given-names: "Haili"
@@ -30,7 +30,7 @@ repository-code: "https://github.com/giserhaili/SylvaSeg3D"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.20730220"
-    description: "Annotated tree point clouds (Hainan Bawangling) used by SylvaSeg3D"
+    description: "Hainan Bawangling component of PanTree used by SylvaSeg3D"
   - type: doi
     value: "10.5281/zenodo.20730222"
     description: "Landscape-scale individual-tree segmentation results (Hainan Bawangling ULS)"
