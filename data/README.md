@@ -5,8 +5,8 @@ project are **not stored in this repository**. The newly collected Hainan
 Bawangling component of PanTree and the landscape-scale results are released
 separately on Zenodo:
 
-- Hainan Bawangling component of PanTree: **DOI: [10.5281/zenodo.20730220](https://doi.org/10.5281/zenodo.20730220)**
-- Landscape-scale individual-tree segmentation results: **DOI: [10.5281/zenodo.20730222](https://doi.org/10.5281/zenodo.20730222)**
+- Hainan Bawangling component of PanTree: **DOI: [10.5281/zenodo.22315895](https://doi.org/10.5281/zenodo.22315895)**
+- Landscape-scale individual-tree segmentation results: **DOI: [10.5281/zenodo.22317088](https://doi.org/10.5281/zenodo.22317088)**
 
 The Hainan component contains six 100 m × 100 m ULS plots acquired in
 tropical montane forest. The plots contain 5,281,405 points and point-level

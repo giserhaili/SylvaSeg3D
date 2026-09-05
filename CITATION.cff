@@ -29,9 +29,9 @@ license: Apache-2.0
 repository-code: "https://github.com/giserhaili/SylvaSeg3D"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.20730220"
+    value: "10.5281/zenodo.22315895"
     description: "Hainan Bawangling component of PanTree used by SylvaSeg3D"
   - type: doi
-    value: "10.5281/zenodo.20730222"
+    value: "10.5281/zenodo.22317088"
     description: "Landscape-scale individual-tree segmentation results (Hainan Bawangling ULS)"
 # If/when the paper is published, add DOI and journal here and set preferred-citation.
