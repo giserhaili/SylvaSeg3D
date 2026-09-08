@@ -1,6 +1,6 @@
 # SylvaSeg3D
 
-**A 3D deep learning framework for individual tree segmentation across complex forest scenes.**
+**A transferable 3D deep learning framework for individual tree segmentation across complex forest scenes.**
 
 SylvaSeg3D is a transferable 3D deep learning framework for individual tree
 segmentation. It guides instance queries to cover individual trees, aggregates
