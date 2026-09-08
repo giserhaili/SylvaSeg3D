@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "SylvaSeg3D: A 3D deep learning framework for individual tree segmentation across complex forest scenes"
+title: "SylvaSeg3D: A transferable 3D deep learning framework for individual tree segmentation across complex forest scenes"
 authors:
   - family-names: "Wu"
     given-names: "Haili"
@@ -11,9 +11,6 @@ authors:
   - family-names: "Lv"
     given-names: "Tingting"
     affiliation: "Aerospace Information Research Institute, Chinese Academy of Sciences"
-  - family-names: "Liu"
-    given-names: "Qingwang"
-    affiliation: "Research Institute of Forest Resource Information Techniques, Chinese Academy of Forestry"
   - family-names: "Tao"
     given-names: "Zui"
     affiliation: "Aerospace Information Research Institute, Chinese Academy of Sciences"

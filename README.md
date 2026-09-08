@@ -136,8 +136,8 @@ Bawangling, it mapped 29,913 trees. See the paper for full tables.
 
 If you use this code or data, please cite the paper (see `CITATION.cff`):
 
-> Haili Wu, Xiang Zhou, Tingting Lv, Qingwang Liu, Zui Tao, Hongming Zhang,
-> Houyu Liang. *SylvaSeg3D: A 3D deep learning framework for individual tree
+> Haili Wu, Xiang Zhou, Tingting Lv, Zui Tao, Hongming Zhang,
+> Houyu Liang. *SylvaSeg3D: A transferable 3D deep learning framework for individual tree
 > segmentation across complex forest scenes.*
 
 ## License
