@@ -21,7 +21,9 @@ from .panoptic_losses import discriminative_loss, offset_loss
 from torch_cluster import fps
 import re
 import math
-import collections 
+import collections
+import warnings
+import traceback
 
 # This is the full refactored version using ThreadPoolExecutor for parallel region inference
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -258,7 +260,13 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
         try:
             representative_pos.scatter_reduce_(
                 0, inv, point_pos, reduce='amin', include_self=True)
-        except (AttributeError, RuntimeError, TypeError):
+        except (AttributeError, RuntimeError, TypeError) as exc:
+            warnings.warn(
+                'scatter_reduce_ fallback triggered in '
+                '_selected_voxels_to_raw_indices; using argsort/searchsorted '
+                f'path instead ({type(exc).__name__}: {exc}).',
+                RuntimeWarning,
+                stacklevel=2)
             order = torch.argsort(inv)
             inv_sorted = inv[order]
             pos = torch.searchsorted(inv_sorted, selected)
@@ -1143,39 +1151,51 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
                     #########print(f"postprocessing 4: {(t10 - t5)*1000:.0f} ms") 
                 if diag_recorder is not None and \
                         diag_recorder.should_record(region_idx):
-                    region_originids = pc3_indices.cpu().numpy()
-                    if has_eval_ann:
-                        region_gt_semantic = pts_semantic_gt_arr[region_originids]
-                        region_gt_instance = pts_instance_gt_arr[region_originids]
-                    else:
-                        region_gt_semantic = None
-                        region_gt_instance = None
-                    diag_payload = build_region_qps_diagnostics(
-                        region_idx=region_idx,
-                        region_center_xy=region,
-                        fps_mode=self.query_selector.fps_mode,
-                        query_budget=self.query_point_num,
-                        pc1_count=pc1.shape[0],
-                        pc2_count=pc2.shape[0],
-                        pc3_points=pc3,
-                        inverse_mapping=inverse_mapping2,
-                        bi_tree_prob=semantic_predictions_bi,
-                        tree_indices=tree_indices,
-                        selected_indices=selected_indices_case4,
-                        decoder_retained_indices=decoder_retained_query_indices,
-                        external_retained_indices=external_retained_query_indices,
-                        decoder_scores=decoder_score_values,
-                        external_scores=external_score_values,
-                        da_ffn_diagnostics=da_ffn_diagnostics,
-                        gt_semantic_point_labels=region_gt_semantic,
-                        gt_instance_point_labels=region_gt_instance,
-                        scene_small_instance_ids=diag_recorder.scene_small_instance_ids,
-                        small_tree_ratio=diag_recorder.small_tree_ratio,
-                        small_tree_height_threshold=diag_recorder.small_tree_height_threshold,
-                        scene_max_tree_height=diag_recorder.scene_max_tree_height,
-                        candidate_prob_threshold=tree_prob_thr,
-                        max_missed_ids=diag_recorder.max_missed_ids)
-                    diag_recorder.record_region(diag_payload)
+                    try:
+                        region_originids = pc3_indices.cpu().numpy()
+                        if has_eval_ann:
+                            region_gt_semantic = pts_semantic_gt_arr[region_originids]
+                            region_gt_instance = pts_instance_gt_arr[region_originids]
+                        else:
+                            region_gt_semantic = None
+                            region_gt_instance = None
+                        diag_payload = build_region_qps_diagnostics(
+                            region_idx=region_idx,
+                            region_center_xy=region,
+                            fps_mode=self.query_selector.fps_mode,
+                            query_budget=self.query_point_num,
+                            pc1_count=pc1.shape[0],
+                            pc2_count=pc2.shape[0],
+                            pc3_points=pc3,
+                            inverse_mapping=inverse_mapping2,
+                            bi_tree_prob=semantic_predictions_bi,
+                            tree_indices=tree_indices,
+                            selected_indices=selected_indices_case4,
+                            decoder_retained_indices=decoder_retained_query_indices,
+                            external_retained_indices=external_retained_query_indices,
+                            decoder_scores=decoder_score_values,
+                            external_scores=external_score_values,
+                            da_ffn_diagnostics=da_ffn_diagnostics,
+                            gt_semantic_point_labels=region_gt_semantic,
+                            gt_instance_point_labels=region_gt_instance,
+                            scene_small_instance_ids=diag_recorder.scene_small_instance_ids,
+                            small_tree_ratio=diag_recorder.small_tree_ratio,
+                            small_tree_height_threshold=diag_recorder.small_tree_height_threshold,
+                            scene_max_tree_height=diag_recorder.scene_max_tree_height,
+                            candidate_prob_threshold=tree_prob_thr,
+                            max_missed_ids=diag_recorder.max_missed_ids)
+                        diag_recorder.record_region(diag_payload)
+                    except Exception:
+                        # Diagnostics are optional; a failure here must not abort
+                        # the (expensive) primary inference. Surface the full
+                        # traceback so the error is not silently swallowed.
+                        warnings.warn(
+                            'QPS diagnostics failed for region '
+                            f'{region_idx} of scene {current_filename}; '
+                            'continuing inference without recording it.\n'
+                            f'{traceback.format_exc()}',
+                            RuntimeWarning,
+                            stacklevel=2)
                 del pc1, pc1_indices, pc2, pc2_indices, pc3, pc3_indices
                 del embed_logits, offset_logits, bi_semantic_logits
                 torch.cuda.empty_cache() 
@@ -1249,7 +1269,15 @@ class SylvaSeg3DOneFormer3D_XAwarequery(Base3DDetector):
                     output_path, current_filename, query_coord_records)
             #self.save_predictions(original_points.cpu().numpy(), final_semantic_labels, clean_all_pre_ins, merged_instance_scores, region_path, pts_semantic_gt, pts_instance_gt)
             if diag_recorder is not None:
-                diag_recorder.finalize()
+                try:
+                    diag_recorder.finalize()
+                except Exception:
+                    warnings.warn(
+                        'Failed to finalize/write QPS diagnostics for scene '
+                        f'{current_filename}; predictions were still saved to '
+                        f'{region_path}.\n{traceback.format_exc()}',
+                        RuntimeWarning,
+                        stacklevel=2)
             
             t15 = time.time()                 
             ######print(f"postprocessing 9: {(t15 - t14)*1000:.0f} ms")
