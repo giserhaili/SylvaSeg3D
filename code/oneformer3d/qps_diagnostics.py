@@ -7,6 +7,8 @@ import torch
 import torch.nn.functional as F
 from torch_scatter import scatter_add, scatter_mean
 
+from .env_utils import env_flag, env_float, env_int, env_str
+
 
 def _safe_ratio(numerator, denominator):
     denominator = int(denominator)
@@ -615,8 +617,7 @@ class QPSDiagnosticRecorder:
         if not da_ffn.get('available', False):
             return
 
-        keep_region_vectors = (
-            os.environ.get('FF3D_DA_FFN_DIAG_SAVE_VECTORS', '0') == '1')
+        keep_region_vectors = env_flag('FF3D_DA_FFN_DIAG_SAVE_VECTORS', False)
         compact_layers = []
         for layer in da_ffn.get('layers', []):
             layer = dict(layer)
@@ -832,14 +833,13 @@ def maybe_build_qps_diagnostic_recorder(scene_name,
                                         fps_mode,
                                         query_budget,
                                         scene_small_tree_profile=None):
-    enabled = os.environ.get('FF3D_QPS_DIAG', '0') == '1'
-    diag_dir = os.environ.get('FF3D_QPS_DIAG_DIR')
+    enabled = env_flag('FF3D_QPS_DIAG', False)
+    diag_dir = env_str('FF3D_QPS_DIAG_DIR')
     if not enabled and not diag_dir:
         return None
 
     output_dir = diag_dir or os.path.join(output_root, 'qps_diag')
-    small_tree_ratio = float(
-        os.environ.get('FF3D_QPS_DIAG_SMALL_TREE_RATIO', 1.0 / 3.0))
+    small_tree_ratio = env_float('FF3D_QPS_DIAG_SMALL_TREE_RATIO', 1.0 / 3.0)
     scene_small_tree_profile = scene_small_tree_profile or {}
     return QPSDiagnosticRecorder(
         scene_name=scene_name,
@@ -854,10 +854,8 @@ def maybe_build_qps_diagnostic_recorder(scene_name,
             'max_tree_height', 0.0),
         scene_small_instance_ids=scene_small_tree_profile.get(
             'small_instance_ids'),
-        candidate_prob_threshold=float(
-            os.environ.get('FF3D_QPS_DIAG_TREE_PROB_THR', 0.3)),
-        max_missed_ids=int(
-            os.environ.get('FF3D_QPS_DIAG_MAX_MISSED_IDS', 20)),
-        print_to_stdout=os.environ.get('FF3D_QPS_DIAG_STDOUT', '1') != '0',
-        region_stride=int(os.environ.get('FF3D_QPS_DIAG_REGION_STRIDE', 1)),
+        candidate_prob_threshold=env_float('FF3D_QPS_DIAG_TREE_PROB_THR', 0.3),
+        max_missed_ids=env_int('FF3D_QPS_DIAG_MAX_MISSED_IDS', 20),
+        print_to_stdout=env_flag('FF3D_QPS_DIAG_STDOUT', True),
+        region_stride=env_int('FF3D_QPS_DIAG_REGION_STRIDE', 1),
     )
